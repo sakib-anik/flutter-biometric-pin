@@ -1,16 +1,29 @@
-# biometric_demo
+>flutter pub add local_auth
+>flutter pub add pinput
 
-A new Flutter project.
+Permissions:
+android/app/src/main/AndroidManifest.xml :
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.USE_BIOMETRIC"/>
+</manifest>
 
-## Getting Started
+iOS Integration:
+ios/Runner/info.plist :
+<dict>
+	...
+	<key>NSFaceIDUsageDescription</key>
+	<string>Why is my app authenticating using face id?</string>
+</dict>
 
-This project is a starting point for a Flutter application.
+android/app/src/main/kotlin/com/example/biometrics/auth/MainActivity.kt :
+package com.example.biometrics_auth
 
-A few resources to get you started if this is your first Flutter project:
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+class MainActivity : FlutterFragmentActivity(){}
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+use versions current - 1 for installation packages
+
+local_auth: ^2.1.0
+
+https://www.youtube.com/watch?v=WB0cHopumyg
